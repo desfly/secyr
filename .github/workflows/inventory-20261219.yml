@@ -9,12 +9,13 @@ jobs:
   inventory:
     runs-on: ubuntu-latest
     steps:
-      - name: Count current artifacts and identify recent successful builds
+      - name: Inventory current Actions archives without changes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import json,os,subprocess
+          assert os.environ['GITHUB_REPOSITORY'].lower()=="desfly/secyr"
           root='repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
           def api(path):
               return json.loads(subprocess.check_output(['gh','api',root+path]))
@@ -24,17 +25,15 @@ jobs:
               a.extend(x for x in page if not x['expired'])
               if len(page)<100:break
           else:raise Exception('too many pages')
-          byrun={x['workflow_run']['id'] for x in a if x.get('workflow_run')}
+          assert len({x['id'] for x in a})==len(a)
+          print('TOTAL',len(a),sum(x['size_in_bytes'] for x in a))
+          for x in sorted(a,key=lambda x:(x['created_at'],x['id'])):
+              print('ARCHIVE',json.dumps({'id':x['id'],'size':x['size_in_bytes'],'name':x['name'],'created':x['created_at'],'run':(x.get('workflow_run') or {}).get('id')}))
           keep=[]
-          for run in sorted(byrun,reverse=True):
+          for run in sorted({x['workflow_run']['id'] for x in a if x.get('workflow_run')},reverse=True):
               r=api('runs/'+str(run))
               if r['conclusion']=='success':
                   keep.append(run)
                   print('KEEP',run,r['name'],r['run_number'])
-              if len(keep)==3: break
-          print('TOTAL',len(a),sum(x['size_in_bytes'] for x in a))
-          if len(keep)==3:
-              old=[(x['id'],x['size_in_bytes'],x['workflow_run']['id']) for x in a if x.get('workflow_run') and x['workflow_run']['id']<min(keep)]
-              print('CANDIDATES',len(old),sum(x[1] for x in old))
-              for i in range(0,len(old),25):print('IDS',json.dumps(old[i:i+25]))
+              if len(keep)==3:break
           PY
