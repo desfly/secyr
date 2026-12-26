@@ -2,6 +2,7 @@
 #include "hg_i2c_bus.hpp"
 #include "homeguard/boiler_rtc.hpp"
 #include <cstdint>
+#include <cstddef>
 
 namespace homeguard::idf {
 
