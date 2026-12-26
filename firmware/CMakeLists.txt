@@ -61,3 +61,6 @@ add_executable(homeguard_tests
 target_link_libraries(homeguard_tests PRIVATE homeguard_core)
 enable_testing()
 add_test(NAME homeguard_tests COMMAND homeguard_tests)
+add_executable(homeguard_boiler_tests ../tests/test_boiler_policy.cpp)
+target_include_directories(homeguard_boiler_tests PRIVATE include)
+add_test(NAME homeguard_boiler_tests COMMAND homeguard_boiler_tests)

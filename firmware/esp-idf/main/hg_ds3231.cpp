@@ -1,5 +1,6 @@
 #include "hg_ds3231.hpp"
 #include "hg_i2c_bus.hpp"
+#include "homeguard/boiler_rtc.hpp"
 #include <cstdint>
 
 namespace homeguard::idf {
@@ -60,6 +61,24 @@ esp_err_t Ds3231::read_time(std::tm* result)
         static_cast<int>(bcd_to_binary(data[6])) + 100;
     result->tm_isdst = -1;
 
+    return ESP_OK;
+}
+
+esp_err_t Ds3231::read_verified_time(std::tm* result)
+{
+    if (!device_ || !result) return ESP_ERR_INVALID_STATE;
+    std::uint8_t start = 0x0F, before{}, after{}, data[7]{};
+    auto read = [&](std::uint8_t reg, std::uint8_t* out, std::size_t n) {
+        return i2c_master_transmit_receive(device_, &reg, 1, out, n, 100);
+    };
+    auto err = read(start, &before, 1);
+    if (err != ESP_OK) return err;
+    if ((err = read(0, data, sizeof(data))) != ESP_OK) return err;
+    if ((err = read(start, &after, 1)) != ESP_OK) return err;
+    std::tm decoded{};
+    if (!hg::boiler::decode_rtc(data, before | after, decoded))
+        return ESP_ERR_INVALID_STATE;
+    *result = decoded;
     return ESP_OK;
 }
 
