@@ -1,6 +1,8 @@
-# Boiler remote telemetry (approved numeric voltage measurement)
+# Boiler remote telemetry (future numeric voltage measurement)
 
-## Architecture
+Current Stage 1 (owner decision 2026-12-26): two Liludin 1-bit AC 220 V optocoupler detection modules, one per heater, and DS18B20 via ESP32-C3 BLE. See the [hardware passport](BOILER_HARDWARE_PASSPORT.md) for exact model, photo and verification requirements. All numeric-meter proposals below are deferred to a later stage; no current or power values are available from these detectors.
+
+## Architecture (future numeric metering stage)
 An independent ESP32-C3 BLE peripheral measures temperature with DS18B20
 in an approved dry thermowell and receives numeric AC True RMS voltage
 from a certified, separately powered, galvanically isolated transducer.

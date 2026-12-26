@@ -44,3 +44,8 @@
 
 **Library status:** HG-COMP-001 … HG-COMP-008 — APPROVED  
 **Updated:** 2026-08-22
+
+
+## Бойлер — обрані модулі етапу 1 (26.12.2026)
+
+Liludin 1-Bit AC 220V Optocoupler Isolation Module, AliExpress ID 1005007857890300 — **2 шт., по одному на кожен ТЕН**. Модель обрана власником; фото з картки продавця, фізична перевірка ще не виконана. [Паспорт із фото та точною назвою](../../docs/BOILER_HARDWARE_PASSPORT.md).
