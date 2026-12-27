@@ -17,6 +17,8 @@ public:
         std::uint8_t address = 0x68);
 
     esp_err_t read_time(std::tm* result);
+    // Read-only strict validation for the independent boiler clock.
+    esp_err_t read_verified_time(std::tm* result);
     esp_err_t write_time(const std::tm& value);
     esp_err_t read_temperature(float* celsius);
     bool ready() const noexcept;

@@ -36,6 +36,7 @@ idf_component_register(
         "hg_mcp23017.cpp"
         "hg_ina226.cpp"
         "hg_ds3231.cpp"
+        "hg_boiler_nvs.cpp"
         "hg_sd_storage.cpp"
         "hg_w5500.cpp"
         "hg_onewire_runtime.cpp"
