@@ -29,6 +29,7 @@ int main() {
     CHECK(c.command(a,true,10000,save,nullptr)==Ack::Stale);
     CHECK(c.tick(safe(10000,720)).demand);
     s=safe(11000,720,true); s.selector=Selector::Off; CHECK(!c.tick(s).demand);
+    CHECK(!c.tick(safe(12000,720)).demand); // OFF cancels manual lease immediately
     CHECK(!c.tick(safe(1810000,720)).demand);
     Command b{123,2,1820000,Mode::Off,0};
     CHECK(c.command(b,true,1810000,fail,nullptr)==Ack::PersistFailed);
