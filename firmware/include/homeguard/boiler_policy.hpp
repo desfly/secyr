@@ -69,6 +69,9 @@ public:
     }
 
     Decision tick(const Input& in) {
+        // Physical OFF cancels a remote manual lease; returning to AUTO
+        // must not resurrect a previously cancelled manual command.
+        if (in.selector == Selector::Off) manual_until_ = 0;
         if (seen_ && in.monotonic_ms < last_ms_) {
             manual_until_ = 0;
             latched_ = true;
